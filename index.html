@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BAHRKODE · Hip-Hop Documentaries</title>
+<meta name="description" content="BAHRKODE: hip-hop documentaries that check the story. Every video from the channel, updated automatically.">
+<meta property="og:title" content="BAHRKODE · Hip-Hop Documentaries">
+<meta property="og:description" content="We don't just repeat the story. We check it.">
+<meta property="og:image" content="https://bahrkode.com/logo.png">
+<meta property="og:url" content="https://bahrkode.com/">
+<link rel="canonical" href="https://bahrkode.com/">
+<link rel="icon" href="favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: case-file documentary, gritty and confident
+   IDEA: an evidence wall — the newest case on the big screen, the archive pinned below
+   PICTURE: the latest upload playing large, framed like a monitor
+   COLOUR+TYPE: black ground, BAHRKODE red, bone white · Anton + Inter
+   LAYOUT: header, hero player, archive grid with search, about, footer */
+:root{--bg:#0b0a0b;--panel:#151314;--line:#2a2627;--ink:#ece6d8;--dim:#a29c92;--red:#dc2228;--red2:#ff3b41}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(4vw,16px)}
+h1,h2,h3{font-family:Anton,Impact,sans-serif;font-weight:400;line-height:1.05;margin:0;text-wrap:balance}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:46px;padding:0 22px;border-radius:999px;font-weight:800;text-decoration:none;border:2px solid var(--red);background:var(--red);color:#fff;transition:background .2s,transform .2s}
+.btn:hover{background:var(--red2);transform:translateY(-1px)}.btn.ghost{background:transparent;color:var(--ink);border-color:var(--line)}.btn.ghost:hover{border-color:var(--ink);background:transparent}
+:focus-visible{outline:3px solid var(--red2);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{position:sticky;top:0;z-index:5;background:rgba(11,10,11,.88);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;height:72px}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none}
+.brand img{width:44px;height:44px;border-radius:50%}
+.brand b{font-family:Anton,sans-serif;font-weight:400;font-size:26px;letter-spacing:.5px}
+nav{display:flex;gap:22px;align-items:center}nav a{text-decoration:none;color:var(--dim);font-weight:600}nav a:hover{color:var(--ink)}
+@media(max-width:700px){nav a.hide{display:none}header .btn{padding:0 16px}}
+</style>
+<header><div class="wrap">
+  <a class="brand" href="#top"><img src="logo.png" alt="BAHRKODE logo"><b>BAHRKODE</b></a>
+  <nav><a class="hide" href="#latest">Latest</a><a class="hide" href="#archive">All videos</a><a class="hide" href="#about">About</a>
+  <a class="btn" href="https://www.youtube.com/@BARHKODE?sub_confirmation=1" target="_blank" rel="noopener">Subscribe</a></nav>
+</div></header>
+
+<style>
+.hero{position:relative;padding:clamp(28px,5vw,64px) 0 clamp(36px,5vw,72px);background:radial-gradient(1200px 500px at 80% 0%,rgba(220,34,40,.22),transparent 60%),linear-gradient(#0b0a0b,#100d0e)}
+.hero .grid{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(0,1fr);gap:clamp(20px,3vw,44px);align-items:center}
+.screen{position:relative;aspect-ratio:16/9;border-radius:14px;overflow:hidden;background:#000;box-shadow:0 30px 80px rgba(0,0,0,.6),0 0 0 1px var(--line),0 0 0 6px #050405}
+.screen iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.tag{display:inline-block;background:var(--red);color:#fff;font-weight:800;font-size:13px;padding:5px 12px;border-radius:4px;margin-bottom:14px}
+.hero h1{font-size:clamp(34px,4.4vw,56px);margin-bottom:14px}.hero h1.long{font-size:clamp(28px,3.1vw,42px)}
+.hero p{color:var(--dim);margin:0 0 22px;max-width:52ch}
+.hero .meta{font-size:14px;color:var(--dim);margin-bottom:18px}
+.row{display:flex;flex-wrap:wrap;gap:12px}
+@media(max-width:860px){.hero .grid{grid-template-columns:1fr}}
+</style>
+<section class="hero" id="top"><div class="wrap grid" id="latest">
+  <div class="screen"><iframe id="player" title="Latest BAHRKODE upload" src="https://www.youtube-nocookie.com/embed/videoseries?list=UUlPXLAdWR4sHsWY3wmgcItg&rel=0&modestbranding=1" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></div>
+  <div>
+    <span class="tag">Newest upload</span>
+    <h1 id="latestTitle">Hip-hop stories, checked.</h1>
+    <div class="meta" id="latestMeta">The player always starts with the channel's newest video.</div>
+    <p id="latestDesc">Documentaries on the moments that shaped hip-hop: the receipts, the timelines, and the details most people miss.</p>
+    <div class="row"><a class="btn" id="latestLink" href="https://www.youtube.com/@BARHKODE/videos" target="_blank" rel="noopener">Watch on YouTube</a><a class="btn ghost" href="#archive">Browse all videos</a></div>
+  </div>
+</div></section>
+
+<style>
+.archive{padding:clamp(36px,5vw,72px) 0;border-top:1px solid var(--line)}
+.head{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:16px;margin-bottom:26px}
+.head h2{font-size:clamp(32px,4vw,48px)}
+.head .sub{color:var(--dim);margin-top:6px}
+.tools{display:flex;flex-wrap:wrap;gap:10px}
+.tools input,.tools select{height:46px;border-radius:10px;border:1px solid var(--line);background:var(--panel);color:var(--ink);font:16px Inter,sans-serif;padding:0 14px}
+.tools input{width:min(320px,100%)}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:22px}
+.card{display:block;text-decoration:none;background:var(--panel);border:1px solid var(--line);border-radius:12px;overflow:hidden;transition:transform .2s,border-color .2s}
+.card:hover{transform:translateY(-3px);border-color:var(--red)}
+.thumb{position:relative;aspect-ratio:16/9;background:#1d1a1b center/cover no-repeat}
+.thumb::after{content:"";position:absolute;inset:auto 0 0 0;height:40%;background:linear-gradient(transparent,rgba(0,0,0,.55))}
+.play{position:absolute;right:12px;bottom:12px;z-index:1;width:42px;height:42px;border-radius:50%;background:var(--red);display:grid;place-items:center;opacity:.92}
+.play::before{content:"";margin-left:3px;border-left:13px solid #fff;border-top:8px solid transparent;border-bottom:8px solid transparent}
+.card .body{padding:14px 16px 18px}
+.card h3{font-family:Inter,sans-serif;font-weight:800;font-size:17px;line-height:1.3;margin-bottom:8px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.card .d{font-size:14px;color:var(--dim)}
+.new{display:inline-block;margin-left:8px;color:var(--red2);font-weight:800}
+.empty{border:1px dashed var(--line);border-radius:12px;padding:40px 24px;text-align:center;color:var(--dim)}
+.status{font-size:13px;color:var(--dim);margin-top:18px}
+</style>
+<section class="archive" id="archive"><div class="wrap">
+  <div class="head">
+    <div><h2>Every video</h2><div class="sub" id="count">Loading the archive…</div></div>
+    <div class="tools">
+      <label for="q" style="position:absolute;left:-9999px">Search videos</label>
+      <input id="q" type="search" placeholder="Search: 2Pac, Meek, Wayne…">
+      <label for="sort" style="position:absolute;left:-9999px">Sort</label>
+      <select id="sort"><option value="new">Newest first</option><option value="old">Oldest first</option><option value="views">Most viewed</option></select>
+    </div>
+  </div>
+  <div class="cards" id="cards"></div>
+  <div class="status" id="status"></div>
+</div></section>
+
+<style>
+.about{padding:clamp(36px,5vw,72px) 0;background:var(--red);color:#fff}
+.about .grid{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:center}
+.about img{width:clamp(110px,14vw,170px);border-radius:50%;box-shadow:0 10px 30px rgba(0,0,0,.35)}
+.about h2{font-size:clamp(32px,4vw,52px);margin-bottom:12px}
+.about p{margin:0 0 20px;max-width:62ch;font-size:17px}
+.about .btn{background:#0b0a0b;border-color:#0b0a0b}.about .btn:hover{background:#000}
+@media(max-width:600px){.about .grid{grid-template-columns:1fr}}
+footer{padding:28px 0;color:var(--dim);font-size:14px;border-top:1px solid var(--line)}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
+</style>
+<section class="about" id="about"><div class="wrap grid">
+  <img src="logo.png" alt="">
+  <div>
+    <h2>We don't just repeat the story. We check it.</h2>
+    <p>BAHRKODE makes hip-hop documentaries built on receipts: court records, credits, timelines and the artists' own words, with the details most people scroll right past.</p>
+    <a class="btn" href="https://www.youtube.com/@BARHKODE?sub_confirmation=1" target="_blank" rel="noopener">Subscribe on YouTube</a>
+  </div>
+</div></section>
+<footer><div class="wrap"><span>© <span id="yr"></span> BAHRKODE</span><a href="https://www.youtube.com/@BARHKODE" target="_blank" rel="noopener">youtube.com/@BARHKODE</a></div></footer>
+
+<script>
+{
+const CHANNEL = 'UClPXLAdWR4sHsWY3wmgcItg';
+const FEED = 'https://www.youtube.com/feeds/videos.xml?channel_id=' + CHANNEL;
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let all = [];
+$('#yr').textContent = new Date().getFullYear();
+
+function fmtDate(iso){ const d = new Date(iso); return isNaN(d) ? '' : d.toLocaleDateString(undefined,{year:'numeric',month:'short',day:'numeric'}); }
+function fmtViews(n){ if(!n && n!==0) return ''; n=+n; return (n>=1e6?(n/1e6).toFixed(1)+'M':n>=1e3?(n/1e3).toFixed(n>=1e4?0:1)+'K':n)+' views'; }
+function isNew(iso){ return Date.now() - new Date(iso) < 7*864e5; }
+
+function render(){
+  const q = $('#q').value.trim().toLowerCase(), s = $('#sort').value;
+  let list = all.filter(v => !q || (v.title + ' ' + (v.description||'')).toLowerCase().includes(q));
+  list.sort((a,b) => s==='old' ? new Date(a.published)-new Date(b.published) : s==='views' ? (b.views||0)-(a.views||0) : new Date(b.published)-new Date(a.published));
+  $('#count').textContent = all.length ? `${all.length} video${all.length>1?'s':''} · updates automatically when a new one drops` : 'New uploads appear here automatically.';
+  $('#cards').innerHTML = list.length ? list.map(v => `
+    <a class="card" href="https://www.youtube.com/watch?v=${esc(v.id)}" target="_blank" rel="noopener">
+      <div class="thumb" style="background-image:url('https://i.ytimg.com/vi/${esc(v.id)}/hqdefault.jpg')"><span class="play"></span></div>
+      <div class="body"><h3>${esc(v.title)}</h3><div class="d">${esc(fmtDate(v.published))}${v.views?' · '+esc(fmtViews(v.views)):''}${isNew(v.published)?'<span class="new">NEW</span>':''}</div></div>
+    </a>`).join('') : `<div class="empty">${all.length ? 'No videos match that search.' : 'The video list is loading. You can also <a href="https://www.youtube.com/@BARHKODE/videos" target="_blank" rel="noopener">see every video on YouTube</a>.'}</div>`;
+}
+
+function setLatest(v){
+  if(!v) return;
+  $('#latestTitle').textContent = v.title; $('#latestTitle').classList.toggle('long', v.title.length > 48);
+  $('#latestMeta').textContent = 'Published ' + fmtDate(v.published) + (v.views ? ' · ' + fmtViews(v.views) : '');
+  const d = (v.description||'').split('\n').find(l => l.trim()) || '';
+  if(d) $('#latestDesc').textContent = d.length > 240 ? d.slice(0,237) + '…' : d;
+  $('#latestLink').href = 'https://www.youtube.com/watch?v=' + v.id;
+}
+
+function merge(lists){
+  const m = new Map();
+  for(const l of lists) for(const v of l) if(v && v.id) m.set(v.id, Object.assign(m.get(v.id)||{}, v));
+  return [...m.values()].sort((a,b)=>new Date(b.published)-new Date(a.published));
+}
+
+async function fromJson(){
+  try{ const r = await fetch('videos.json?ts=' + Date.now()); return r.ok ? await r.json() : []; }catch(e){ return []; }
+}
+async function fromLive(){
+  // Live check for brand-new uploads (works without any API key).
+  try{
+    const r = await fetch('https://api.rss2json.com/v1/api.json?rss_url=' + encodeURIComponent(FEED));
+    if(!r.ok) return [];
+    const j = await r.json();
+    return (j.items||[]).map(it => ({ id: (it.guid||'').replace('yt:video:','') || (it.link||'').split('v=')[1], title: it.title, published: (it.pubDate||'').replace(' ','T') + 'Z', description: it.description || '' }));
+  }catch(e){ return []; }
+}
+
+$('#q').addEventListener('input', render);
+$('#sort').addEventListener('change', render);
+render();
+(async () => {
+  const saved = await fromJson();
+  if(saved.length){ all = merge([saved]); render(); setLatest(all[0]); }
+  const live = await fromLive();
+  if(live.length){ all = merge([saved, live]); render(); setLatest(all[0]); }
+  $('#status').textContent = live.length || saved.length ? 'Last checked ' + new Date().toLocaleString() : '';
+})();
+}
+</script>
+</body>
+</html>
