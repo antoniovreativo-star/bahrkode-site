@@ -177,7 +177,7 @@ async function fromLive(){
     const r = await fetch('https://api.rss2json.com/v1/api.json?rss_url=' + encodeURIComponent(FEED));
     if(!r.ok) return [];
     const j = await r.json();
-    return (j.items||[]).map(it => ({ id: (it.guid||'').replace('yt:video:','') || (it.link||'').split('v=')[1], title: it.title, published: (it.pubDate||'').replace(' ','T') + 'Z', description: it.description || '' }));
+    return (j.items||[]).map(it => ({ id: (it.guid||'').replace('yt:video:','') || (it.link||'').split('v=')[1], title: it.title, published: (it.pubDate||'').replace(' ','T') + 'Z', description: (it.description || '').replace(/<[^>]*>/g, ' ').replace(/&nbsp;/g, ' ').replace(/\s+\n/g, '\n').trim() }));
   }catch(e){ return []; }
 }
 
